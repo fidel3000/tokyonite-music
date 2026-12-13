@@ -8,7 +8,7 @@
 ## Before building
 1. Change the app id in `app.json` if you want your own: `ios.bundleIdentifier` and `android.package` (currently `com.tokyonite.music`). Pick once; it cannot change after publishing.
 2. Fill `src/config.js` with your real Supabase URL, anon key and artist email.
-3. Host the privacy policy (template in docs/PRIVACY_POLICY.md) on any public web page and keep the URL.
+3. The privacy policy HTML is in `docs/privacy-policy.html`. The GitHub Actions workflow publishes `docs/` to GitHub Pages on pushes to `main`. After the first successful "Publish privacy policy" workflow run, use `https://fidel3000.github.io/tokyonite-music/privacy-policy.html` in the store listings.
 
 ## Build
 ```
@@ -26,6 +26,11 @@ eas submit -p android   # needs a Google service-account key (EAS walks you thro
 eas submit -p ios       # uploads to App Store Connect
 ```
 Then in each store console: add the description, screenshots, icon (already in assets/), privacy policy URL, age rating, and answer the data questions.
+
+## GitHub Pages
+- The `Publish privacy policy` workflow publishes `docs/` using GitHub Pages.
+- Check the workflow run under Actions. Do not submit the Pages URL to a store until the run succeeds and the URL loads publicly.
+- If the first run reports that Pages is disabled or lacks permission, open repository Settings > Pages, select GitHub Actions as the build and deployment source, then rerun the workflow.
 
 ## Store-review items already handled in this app
 - In-app account deletion (Delete account in the Account tab, backed by `delete_my_account()` in supabase.sql).
