@@ -29,8 +29,9 @@ Then in each store console: add the description, screenshots, icon (already in a
 
 ## GitHub Pages
 - The `Publish privacy policy` workflow publishes `docs/` using GitHub Pages.
+- In repository Settings > Pages, select GitHub Actions as the source. The workflow already exists at `.github/workflows/publish-privacy-policy.yml`, so you can skip the suggested template picker.
 - Check the workflow run under Actions. Do not submit the Pages URL to a store until the run succeeds and the URL loads publicly.
-- If the first run reports that Pages is disabled or lacks permission, open repository Settings > Pages, select GitHub Actions as the build and deployment source, then rerun the workflow.
+- If the site is still disabled, select GitHub Actions as the build and deployment source in repository Settings > Pages, then rerun the workflow.
 
 ## Store-review items already handled in this app
 - In-app account deletion (Delete account in the Account tab, backed by `delete_my_account()` in supabase.sql).
