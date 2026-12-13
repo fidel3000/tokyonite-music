@@ -1,0 +1,34 @@
+# Publishing checklist
+
+## Accounts (cost)
+- Apple Developer Program: $99/year (developer.apple.com/programs). Needed for the App Store.
+- Google Play Console: $25 one time (play.google.com/console). New personal accounts must run a closed test with 12 testers for 14 days before production; start recruiting early.
+- Expo account (free): expo.dev
+
+## Before building
+1. Change the app id in `app.json` if you want your own: `ios.bundleIdentifier` and `android.package` (currently `com.tokyonite.music`). Pick once; it cannot change after publishing.
+2. Fill `src/config.js` with your real Supabase URL, anon key and artist email.
+3. Host the privacy policy (template in docs/PRIVACY_POLICY.md) on any public web page and keep the URL.
+
+## Build
+```
+npm install -g eas-cli
+eas login
+eas init                      # links the project to your Expo account
+eas build -p android --profile production   # makes the .aab for Google Play
+eas build -p ios --profile production       # asks for your Apple login; EAS handles certificates
+```
+No Mac needed: EAS builds iOS in the cloud. To test background audio first: `eas build --profile development -p ios` (or android) and install it on your phone.
+
+## Submit
+```
+eas submit -p android   # needs a Google service-account key (EAS walks you through it)
+eas submit -p ios       # uploads to App Store Connect
+```
+Then in each store console: add the description, screenshots, icon (already in assets/), privacy policy URL, age rating, and answer the data questions.
+
+## Store-review items already handled in this app
+- In-app account deletion (Delete account in the Account tab, backed by `delete_my_account()` in supabase.sql).
+- Email login only (no Google/Facebook login), so Apple's "Sign in with Apple" requirement does not apply. If you add social logins later, you must add Sign in with Apple.
+- Guests can browse and play without an account.
+- Only upload music you own or have licensed. Stores remove unlicensed tracks.

@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "Tokyonite Music",
+    "slug": "tokyonite-music",
+    "scheme": "tokyonite",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#031008",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.tokyonite.music",
+      "buildNumber": "1",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.tokyonite.music",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0b2a15",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "plugins": [
+      "expo-audio",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Tokyonite Music needs your photos so you can choose cover art for your releases."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#031008"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "93dd5c57-2b53-424f-a668-d6e1144da6f8"
+      }
+    }
+  }
+}
