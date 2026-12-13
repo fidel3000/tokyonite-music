@@ -5,7 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons, FontAwesome5 } from '@expo/vector-icons';
 import Slider from '@react-native-community/slider';
 import { useAudioPlayer, useAudioPlayerStatus, setAudioModeAsync } from 'expo-audio';
-import { supabase, ARTIST_EMAIL, CATEGORIES, SOCIAL } from './src/config';
+import { supabase, ARTIST_EMAIL, CATEGORIES, SOCIAL, LEGAL } from './src/config';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Yellowtail_400Regular } from '@expo-google-fonts/yellowtail';
 import { useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold, PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold } from '@expo-google-fonts/plus-jakarta-sans';
@@ -159,6 +159,7 @@ function Main() {
         {me ? <><Btn t="Sign out" onPress={signOut} /><Pressable onPress={deleteAccount} style={{ alignItems: 'center', padding: 14 }}><Text style={{ color: '#ff6b6b' }}>Delete account</Text></Pressable></>
           : <Btn t="Sign in or create account" onPress={() => setShowAuth(true)} />}
       </View>
+      {!!LEGAL.privacy && <Pressable onPress={() => Linking.openURL(LEGAL.privacy)} style={{ alignItems: 'center', padding: 14 }}><Text style={MU}>Privacy policy</Text></Pressable>}
     </View>);
 
   const tabs = [['home', 'home'], ['search', 'search'], ['library', 'heart'], ...(artist ? [['upload', 'cloud-upload']] : []), ['account', 'person']];

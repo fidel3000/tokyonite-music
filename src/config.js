@@ -21,4 +21,4 @@ export const SOCIAL = {
   apple: 'https://music.apple.com/ke/artist/tokyonite/1553373727',
 };
 export const REVENUECAT = { ios: '', android: '', entitlement: 'premium' };
-export const LEGAL = { privacy: '', terms: '' };
+export const LEGAL = { privacy: 'https://fidel3000.github.io/tokyonite-music/privacy-policy.html', terms: '' };
